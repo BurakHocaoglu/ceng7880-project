@@ -156,8 +156,8 @@ The following points are not fully specified in the paper. The choices below wil
 
 **MMLU study.**
 
-- *Data.* Per-task scores of the models on the GLUE leaderboard [3] are used instead of running models, since GLUE test labels are private and the weighting only needs the task scores.
-- *Weights.* Each of the nine GLUE tasks is embedded as described in Section 2.2, and the task weights are computed with $f_\nu$.
+- *Data.* Per-task scores of the models on the MMLU leaderboard [3] are used instead of running models.
+- *Weights.* Each of the 57 MMLU tasks is embedded as described in Section 2.2, and the task weights are computed with $f_\nu$.
 - *Comparison.* Model rankings under the official uniform average are compared with rankings under the clone-robust weights.
 - *Robustness test.* A noisy duplicate of one task is added to the benchmark, and the change in ranking under both aggregation rules is measured.
 
@@ -310,6 +310,8 @@ TODO
 14. A. Achille et al. Task2Vec: Task Embedding for Meta-Learning. 2019. https://doi.org/10.48550/arXiv.1902.03545
 15. D. Alvarez-Melis and N. Fusi. Geometric Dataset Distances via Optimal Transport. 2020. https://doi.org/10.48550/arXiv.2002.02923
 16. X. Liu, Y. Bai, Y. Lu, A. Soltoggio, and S. Kolouri. Wasserstein Task Embedding for Measuring Task Similarities. 2022. https://doi.org/10.48550/arXiv.2208.11726
+17. D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, and J. Steinhardt. Measuring Massive Multitask Language Understanding. In *Proc. ICLR 2021*. https://doi.org/10.48550/arXiv.2009.03300
+18. P. Liang et al. Holistic Evaluation of Language Models. *Transactions on Machine Learning Research*, 2023. https://doi.org/10.48550/arXiv.2211.09110
 
 # Contact
 

@@ -1,0 +1,6 @@
+prompts_per_task,median_tightness,mean_class_inflation,mean_tau
+5,1.123,9.679,0.959
+15,0.809,7.777,0.969
+40,0.488,5.918,0.978
+100,0.21,3.528,0.989
+uniform weights,,15.545,

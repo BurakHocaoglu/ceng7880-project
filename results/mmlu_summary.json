@@ -1,0 +1,61 @@
+{
+ "E0": {
+  "tau_uniform_vs_text": 0.9954560207724765,
+  "tau_uniform_vs_scores": 0.9539110678351185,
+  "top_text": {
+   "human_aging": 0.0237,
+   "formal_logic": 0.0234,
+   "global_facts": 0.0228,
+   "prehistory": 0.0224,
+   "computer_security": 0.0221,
+   "professional_medicine": 0.022,
+   "professional_psychology": 0.022,
+   "high_school_geography": 0.0218
+  },
+  "bottom_text": {
+   "high_school_european_history": 0.0115,
+   "high_school_world_history": 0.0119,
+   "philosophy": 0.0119,
+   "jurisprudence": 0.0124,
+   "logical_fallacies": 0.0127,
+   "high_school_us_history": 0.0131,
+   "college_biology": 0.0138,
+   "high_school_biology": 0.0141
+  },
+  "top10_uniform": [
+   "Claude 3.5 Sonnet (20241022)",
+   "DeepSeek v3",
+   "Gemini 1.5 Pro (002)",
+   "Claude 3.5 Sonnet (20240620)",
+   "Claude 3 Opus (20240229)",
+   "Llama 3.1 Instruct Turbo (405B)",
+   "GPT-4o (2024-08-06)",
+   "GPT-4o (2024-05-13)",
+   "Qwen2.5 Instruct Turbo (72B)",
+   "Gemini 1.5 Pro (001)"
+  ],
+  "top10_text": [
+   "Claude 3.5 Sonnet (20241022)",
+   "DeepSeek v3",
+   "Gemini 1.5 Pro (002)",
+   "Claude 3.5 Sonnet (20240620)",
+   "Claude 3 Opus (20240229)",
+   "Llama 3.1 Instruct Turbo (405B)",
+   "GPT-4o (2024-08-06)",
+   "GPT-4o (2024-05-13)",
+   "Qwen2.5 Instruct Turbo (72B)",
+   "Gemini 1.5 Pro (001)"
+  ]
+ },
+ "E2": {
+  "median_rank_gain_uniform": 6.0,
+  "median_rank_gain_robust": 2.0,
+  "mean_rank_gain_uniform": 6.215189873417722,
+  "mean_rank_gain_robust": 2.5316455696202533,
+  "n_models_can_reach_top1_uniform": 4,
+  "n_models_can_reach_top1_robust": 3,
+  "n_models_can_reach_top5_uniform": 11,
+  "n_models_can_reach_top5_robust": 7,
+  "n_models_already_top5": 5
+ }
+}

@@ -1,0 +1,80 @@
+model,rank_uniform,best_rank_uniform,rank_robust,best_rank_robust
+Amazon Nova Lite,34,19,34,28
+Amazon Nova Micro,51,46,51,50
+Amazon Nova Pro,13,8,13,11
+Arctic Instruct,62,54,62,60
+Claude 2.1,46,39,46,43
+Claude 3 Haiku (20240307),45,40,45,42
+Claude 3 Opus (20240229),5,4,5,5
+Claude 3 Sonnet (20240229),38,27,38,35
+Claude 3.5 Haiku (20241022),42,34,42,39
+Claude 3.5 Sonnet (20240620),4,1,4,2
+Claude 3.5 Sonnet (20241022),1,1,1,1
+Claude Instant 1.2,58,46,60,52
+Command R,68,63,68,65
+Command R Plus,55,48,55,52
+DBRX Instruct,43,36,43,40
+DeepSeek LLM Chat (67B),48,38,48,45
+DeepSeek v3,2,1,2,1
+GPT-3.5 Turbo (0125),63,58,63,62
+GPT-3.5 Turbo (0613),57,52,57,55
+GPT-4 (0613),11,6,11,10
+GPT-4 Turbo (1106 preview),21,14,21,18
+GPT-4 Turbo (2024-04-09),15,12,14,13
+GPT-4o (2024-05-13),8,5,8,6
+GPT-4o (2024-08-06),7,3,7,5
+GPT-4o mini (2024-07-18),36,24,36,31
+Gemini 1.0 Pro (001),52,44,52,51
+Gemini 1.5 Flash (001),28,17,29,25
+Gemini 1.5 Flash (002),44,30,44,40
+Gemini 1.5 Flash (0514 preview),30,18,30,26
+Gemini 1.5 Pro (001),10,3,10,8
+Gemini 1.5 Pro (002),3,1,3,1
+Gemini 1.5 Pro (0409 preview),16,5,16,13
+Gemini 2.0 Flash (Experimental),20,12,20,17
+Gemma (7B),65,61,65,63
+Gemma 2 (27B),39,31,40,36
+Gemma 2 (9B),49,44,49,47
+Jamba 1.5 Large,27,18,27,22
+Jamba 1.5 Mini,53,48,53,51
+Jamba Instruct,66,59,66,64
+Llama 2 (13B),76,72,76,73
+Llama 2 (70B),54,48,54,52
+Llama 2 (7B),78,78,78,78
+Llama 3 (70B),22,16,22,19
+Llama 3 (8B),64,55,64,61
+Llama 3.1 Instruct Turbo (405B),6,4,6,5
+Llama 3.1 Instruct Turbo (70B),18,14,18,17
+Llama 3.1 Instruct Turbo (8B),75,72,75,73
+Llama 3.2 Vision Instruct Turbo (11B),74,71,73,72
+Llama 3.2 Vision Instruct Turbo (90B),17,13,17,16
+Llama 3.3 Instruct Turbo (70B),24,19,24,21
+Mistral Instruct v0.3 (7B),71,71,71,71
+Mistral Large (2402),59,49,59,52
+Mistral Large 2 (2407),19,14,19,15
+Mistral NeMo (2402),67,61,67,65
+Mistral Small (2402),60,50,58,55
+Mistral v0.1 (7B),73,72,74,73
+Mixtral (8x22B),29,24,28,25
+Mixtral (8x7B 32K seqlen),50,43,50,48
+OLMo (7B),79,79,79,79
+OLMo 1.7 (7B),77,73,77,77
+PaLM-2 (Bison),56,50,56,54
+PaLM-2 (Unicorn),26,19,26,23
+Palmyra X V3 (72B),25,17,25,22
+Palmyra-X-004,14,7,15,13
+Phi-2,72,71,72,72
+Phi-3 (14B),32,24,32,28
+Phi-3 (7B),40,30,39,36
+Qwen1.5 (14B),61,51,61,54
+Qwen1.5 (32B),41,36,41,39
+Qwen1.5 (72B),33,22,33,27
+Qwen1.5 (7B),70,67,70,70
+Qwen1.5 Chat (110B),35,24,35,32
+Qwen2 Instruct (72B),12,6,12,10
+Qwen2.5 Instruct Turbo (72B),9,5,9,7
+Qwen2.5 Instruct Turbo (7B),47,39,47,44
+Solar Pro,31,22,31,25
+Yi (34B),37,32,37,34
+Yi (6B),69,65,69,68
+Yi Large (Preview),23,14,23,20

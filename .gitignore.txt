@@ -24,3 +24,6 @@ env/
 build/
 dist/
 *.egg-info/
+
+# General redundant files
+*.bak

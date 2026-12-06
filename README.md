@@ -9,11 +9,11 @@ This project reproduces *Clone-Robust Weights in Metric Spaces: Handling Redunda
 The goals of this project are therefore to:
 1. implement the proposed weighting functions and their estimation algorithms (Algorithms 1–3 of the paper);
 2. check numerically that the implementation behaves as the paper's theorems predict;
-3. apply the method to a real multi-task benchmark, GLUE [3], and study how clone-robust task weights change model rankings compared with the standard uniform average.
+3. apply the method to a real multi-task benchmark and study how clone-robust task weights change model rankings compared with the standard uniform average.
 
 ## 1.1. Paper summary
 
-**Problem.** A multi-task benchmark scores a model $m$ on tasks $T_1, \dots, T_n$ and aggregates the scores into one number, usually with a uniform average. If several tasks are near-duplicates, a uniform average gives that kind of task disproportionate influence, which favours models that happen to be good at it. The paper names CoLA [5] and SST-2 [6] in GLUE as an example of significantly similar tasks. The paper asks how to weight the tasks so that similar tasks ("clones") share their weight:
+**Problem.** A multi-task benchmark scores a model $m$ on tasks $T_1, \dots, T_n$ and aggregates the scores into one number, usually with a uniform average. If several tasks are near-duplicates, a uniform average gives that kind of task disproportionate influence, which favours models that happen to be good at it. The paper names CoLA [5] and SST-2 [6] in GLUE[3] as an example of significantly similar tasks. The paper asks how to weight the tasks so that similar tasks ("clones") share their weight:
 
 $$
 A(T(m)) = \sum_i w_i \, T_i(m),
@@ -44,7 +44,7 @@ where the weights $w$ depend only on the tasks and the distances between them, n
 Let $(E, d)$ be a metric space and $\mathcal{P}(E)$ the set of its non-empty finite subsets. A weighting function maps each finite set to a probability distribution over its elements:
 
 $$
-f : S \in \mathcal{P}(E) \mapsto p_S \in \Delta(S), \qquad \Delta(S) = \Big\{ p : S \to \left[0, 1\right] \;\Big|\; \sum_{x \in S} p(x) = 1 \Big\}
+f : S \in \mathcal{P}(E) \mapsto p_S \in \Delta(S), \qquad \Delta(S) = \Big\\{ p : S \to \left[0, 1\right] \;\Big|\; \sum_{x \in S} p(x) = 1 \Big\\}
 $$
 
 Under the discrete metric ($\rho(x,y) = 1$ if $x \neq y$, else $0$), the maximum entropy principle gives the uniform weighting $\mathcal{U}(S)(x) = 1/|S|$. The axioms below generalise its properties.
@@ -62,14 +62,14 @@ $$d_\Pi(X, Y) = \min_{\pi \in \mathrm{Bij}(Y,X)} \max_{y \in Y} d(y, \pi(y)),$$
 and $\Pi(Y, X)$ denotes the bijections achieving the minimum.
 
 - **Axiom 4 (Uniform Individual Continuity).** For all $\varepsilon > 0$ and $k \in \mathbb{N}$ there is $\delta > 0$ such that, for all $X, Y$ with $|X| = |Y| = k$ and $d_\Pi(X,Y) \le \delta$, $\max_{x \in X} |f(X)(x) - f(Y)(\pi^{-1}(x))| \le \varepsilon$ for $\pi \in \Pi(Y, X)$.
-- **Axiom 5 (Class Continuity), rejected.** Allowing surjections $\pi : Y \to X$ extends $d_\Pi$ to sets of different sizes, and each $\pi^{-1}(x)$ is a class of clones of $x$. The axiom asks that $\big|f(X)(x) - \sum_{y \in \pi^{-1}(x)} f(Y)(y)\big| \le \varepsilon$. The paper constructs a family of four-point sets in $\mathbb{R}^3$ on which Axioms 2 and 5 force weights $1/4$ and $1/8$ on arbitrarily close points (and $1/4$ vs. $1/6$ on nearly identical sets), violating Axiom 3. Axiom 5 is therefore dropped.
+- **Axiom 5 (Class Continuity), rejected.** Allowing surjections $\pi : Y \to X$ extends $d_\Pi$ to sets of different sizes, and each $\pi^{-1}(x)$ is a class of clones of $x$. The axiom asks that $\big|f(X)(x) - \sum_{y \in \pi^{-1}(x)} f(Y)(y)\big| \le \varepsilon$. However, in the paper, it is shown that a weighting can comply with Axioms 2 and 5, but violate Axiom 3 due to the strictness in the definition of Axiom 5. This issue is mitigated with a relaxation on Axiom 5, which brings us to Axiom 6.
 - **Axiom 6 (Uniform $\alpha$-Locality under Addition of Clones).** For all $\varepsilon > 0$ there is $\delta > 0$ such that, for every $S$, $x \in S$ and $x' \notin S$ with $d(x,x') \le \delta$, and every $z \in S$ with $d(x,z) \ge \alpha$: $|f(S)(z) - f(S \cup \{x'\})(z)| \le \varepsilon$.
 
-$\mathcal{R}_\alpha(E, d)$ denotes the set of weighting functions satisfying Axioms 1, 2, 3, 4 and 6 with parameter $\alpha$.
+$\mathcal{R}_{\alpha}(E, d)$ denotes the set of weighting functions satisfying Axioms 1, 2, 3, 4 and 6 with parameter $\alpha$. The main question is whether this set is empty or not, when $\alpha$ is positive.
 
 ### 2.1.3. Local voting construction
 
-In Euclidean space $(\mathbb{R}^n, d_2)$, let $B_r(x) = \{ y : d(x,y) < r \}$ and $B_r(S) = \bigcup_{x \in S} B_r(x)$. Each point $z \in B_r(S)$ is a voter that splits one vote equally among the elements of $S$ within distance $r$:
+The authors of this study selects Euclidean spaces as embedding of interest and leave the more general spaces as a future work. In Euclidean space $(\mathbb{R}^n, d_2)$, let $B_r(x) = \{ y : d(x,y) < r \}$ and $B_r(S) = \bigcup_{x \in S} B_r(x)$. Each point $z \in B_r(S)$ is a voter that splits one vote equally among the elements of $S$ within distance $r$:
 
 $$
 g_{r,S,x}(z) = \frac{\mathbb{1}_{B_r(x)}(z)}{\sum_{y \in S} \mathbb{1}_{B_r(y)}(z)}
@@ -127,15 +127,15 @@ $$
 M \ge \frac{8}{\varepsilon^2} \ln \frac{4|S|}{\delta}, \qquad k \ge \frac{2(|S|^2 - 1)^2}{\varepsilon^2 |S|^2} \ln \frac{4|S|M}{\delta}
 $$
 
-The runtime is $O(Mnk|S|^2)$. The paper also sketches a sample-reuse scheme across radii (with an expected cost of about $O(k|S|(M + |S| n^2 \log M))$) but leaves its rigorous analysis to future work.
+The runtime is $O(Mnk|S|^2)$. The paper also sketches a sample-reuse scheme across radii, with an expected cost of about $O(k|S|(M + |S| n^2 \log M))$, but leaves its rigorous analysis to future work.
 
 ## 2.2. My interpretation
 
 The following points are not fully specified in the paper. The choices below will indicate my orientation:
 
-1. **Task distance.** The paper assumes a suitable metric is given and leaves its choice to the practitioner. Since the construction requires points in $\mathbb{R}^n$, each GLUE task must be embedded as a vector. Therefore, I suspect that there is going to be an embedding step to transform each task in a benchmark into a shared metric space. The paper mentions some background literature on this part, so what I'll be doing is to follow the task embedding methods mentioned. The paper selects the Euclidean space in its theoretical descriptions for ease of explanation, which will most likely be the direction of this project to replicate
+1. **Task distance.** The paper assumes a suitable metric is given and leaves its choice to the practitioner. Since the construction requires points in $\mathbb{R}^n$, each task must be embedded as a vector. Therefore, I suspect that there is going to be an embedding step to transform each task in a benchmark into a shared metric space. The paper mentions some background literature on this part, so what I'll be doing is to follow the task embedding methods mentioned. The paper selects the Euclidean space in its theoretical descriptions for ease of explanation, which will most likely be the direction of this project to replicate
 2. **Choice of $r$ and $\nu$.** The paper gives no guidance. When $r$ is much smaller than the pairwise distances, the balls are disjoint and $g_r$ is uniform; when $r$ is much larger, the balls nearly coincide and $g_r$ again approaches uniform. Informative weights therefore require $r$ on the scale of the pairwise distances. This may lead to some experiments with different values for $r$, $\nu$ and $\alpha$.
-3. **Uniform sampling in a ball.** Not described in the paper. A point is drawn uniformly from $B_r(x) \subset \mathbb{R}^n$ as $x + r \, U^{1/n} \, g / \lVert g \rVert$, with $g \sim \mathcal{N}(0, I_n)$ and $U \sim \mathrm{Unif}(0,1)$.
+3. **Uniform sampling in a ball.** A point is drawn uniformly from $B_r(x) \subset \mathbb{R}^n$ as $x + r \, U^{1/n} \, g / \lVert g \rVert$, with $g \sim \mathcal{N}(0, I_n)$ and $U \sim \mathrm{Unif}(0,1)$.
 4. **Open vs. closed balls.** The definition of $g_r$ uses open balls ($<$), while the algorithms count centres with $d_2(z_i, y) \le r$. The boundary has measure zero, so the choice does not affect the result; the closed version also guarantees $c_i \ge 1$, since $x$ itself is always counted.
 5. **ApproxUnion.** Algorithm 2 relies on the ApproxUnion algorithm of Bringmann and Friedrich [4], which the paper cites, but does not describe.
 6. **Sample reuse.** The concrete sample-reuse algorithm is only described in the extended version [2]. This algorithm will also be tested in this project, if time allows.
@@ -154,7 +154,7 @@ The following points are not fully specified in the paper. The choices below wil
 - *Accuracy vs. sample size.* The estimation error should decrease as $1/\sqrt{k}$ and stay below the bounds of Theorems 3 and 4.
 - *Cost.* Runtime and accuracy of Algorithms 1 and 2 are compared as $|S|$ grows.
 
-**GLUE study.**
+**MMLU study.**
 
 - *Data.* Per-task scores of the models on the GLUE leaderboard [3] are used instead of running models, since GLUE test labels are private and the weighting only needs the task scores.
 - *Weights.* Each of the nine GLUE tasks is embedded as described in Section 2.2, and the task weights are computed with $f_\nu$.
@@ -163,96 +163,63 @@ The following points are not fully specified in the paper. The choices below wil
 
 ## 3.2. Running the code
 
-The implementation is in `clone_robust_weights/`. It only needs standard scientific Python packages and spaCy's medium English word vectors (used for the text embedding of the MMLU subjects):
-
-```bash
-pip install numpy scipy pandas matplotlib spacy
-pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
-cd clone_robust_weights
-```
-
-| File | Role |
-|---|---|
-| `clone_weights.py` | Core library: Monte Carlo estimators of $g_r$ (Algorithm 1) and $f_\nu$ with $\nu = \mathrm{Unif}[0, \alpha]$ (Algorithm 3), and the exact $g_r$ in one dimension. |
-| `sanity_axioms.py` | Synthetic checks of the axioms and theorems in $\mathbb{R}^2$ (and $\mathbb{R}^1$). |
-| `demo.py`, `demo_backward.py` | Small illustrative demos (toy benchmark, continuity, multi-scale weights, effect of dimension; score-based task embeddings). |
-| `mmlu_data.py` | Downloads and caches HELM MMLU v1.13.0 (57 subjects × 79 models, plus all 14,042 test questions) into `data/`. |
-| `task_embedding.py` | Text ("forward") embedding of a task: SIF-weighted spaCy word vectors over a description and sample questions, then a fixed 8-d PCA. |
-| `backward_embedding.py` | Score-based ("backward") embedding of a task from the models' scores on it. |
-| `mmlu_experiment.py` | MMLU study: base weights, clone sweeps, adversarial cloning, radius sensitivity. |
-| `encoder_quality.py` | Effect of embedding quality on robustness. |
-
-The experiments are run in this order. The data is already cached in `data/`, so `mmlu_data.py` only has to be run if it is deleted. All outputs (CSV, JSON, logs and figures) are written to `results/`.
-
-```bash
-python sanity_axioms.py      # synthetic axiom checks, ~30 s
-python demo.py               # optional toy demos
-python demo_backward.py      # optional score-based embedding demos
-python mmlu_data.py          # optional, re-downloads HELM MMLU into data/
-python mmlu_experiment.py    # MMLU study, ~25–40 min on 4 CPUs
-python encoder_quality.py    # embedding-quality study, ~5 min on 4 CPUs
-```
-
-The main entry points of the library are:
-
-```python
-from clone_weights import clone_weights, clone_weights_multiscale
-
-w  = clone_weights(S, r=1.0, k=20_000)                         # g_r(S), Algorithm 1
-wf = clone_weights_multiscale(S, alpha=1.0, n_radii=32, k=5_000)  # f_nu(S), nu = Unif[0, alpha], Algorithm 3
-```
-
-where `S` is an $(|S|, n)$ array of embedded tasks. Seeds are fixed in all scripts, so the numbers below are reproducible.
+The implementation is written in Python and depends only on NumPy, SciPy, pandas and Matplotlib, plus spaCy with its medium-size English word vectors for the text embedding of the tasks. Each experiment in Section 3.3 is a standalone script with fixed random seeds, so all reported numbers can be reproduced exactly. The MMLU scores and test questions are downloaded once from the public HELM release and cached with the code. On a 4-core CPU, the synthetic experiments take under a minute, and the MMLU experiments take about 25–40 minutes in total.
 
 ## 3.3. Results
 
 ### 3.3.1. Synthetic validation
 
-`sanity_axioms.py` checks the axioms on small point sets in $\mathbb{R}^2$ with $r = 1$ and $k = 40{,}000$ samples per point (Monte Carlo standard error about $0.003$; weights are called equal if they differ by less than $0.015$). All 12 checks pass (`results/sanity_axioms.log`):
+The axioms and theorems were first tested on small point sets in $\mathbb{R}^2$, where the expected behaviour is known. All experiments use $r = 1$ and $k = 40{,}000$ samples per point, which gives a Monte Carlo standard error of about $0.003$; two weights are considered equal if they differ by less than $0.015$. All twelve checks pass (Table 1).
 
-| Check | Measured result |
+<p align="center"><em>Table 1: Synthetic checks of the axioms and theorems.</em></p>
+
+| Property | Measured result |
 |---|---|
 | Axiom 1 (positivity) | Minimum weight $0.0209$ over 22 points, 20 of which are tight clones. |
-| Axiom 2 (symmetry) | Equilateral triangle $(0.333, 0.334, 0.333)$; square $0.25$ each; mirror pairs on a line $(0.272, 0.228, 0.228, 0.272)$. |
-| Axiom 3 (clone fairness) | Weight gap between two points falls $0.037 \to 0.016 \to 0.004 \to 0.001$ as their distance falls $0.5 \to 0.2 \to 0.05 \to 0.01$. |
-| Axiom 4 (continuity) | Largest weight change falls $0.049 \to 0.011 \to 0.006 \to 0.001$ as the perturbation falls $0.3 \to 0.1 \to 0.03 \to 0.01$. |
+| Axiom 2 (symmetry) | Equilateral triangle $(0.333, 0.334, 0.333)$; square $0.25$ each; two mirror pairs on a line $(0.272, 0.228, 0.228, 0.272)$. |
+| Axiom 3 (clone fairness) | The weight gap between two points falls $0.037 \to 0.016 \to 0.004 \to 0.001$ as their distance falls $0.5 \to 0.2 \to 0.05 \to 0.01$. |
+| Axiom 4 (continuity) | The largest weight change falls $0.049 \to 0.011 \to 0.006 \to 0.001$ as the perturbation falls $0.3 \to 0.1 \to 0.03 \to 0.01$. |
 | Axiom 6 (locality) | Adding a perfect clone leaves the weights of points more than $2r$ away unchanged: $(0.193, 0.187, 0.190)$ before and after. |
-| Clone-proofness, isolated task | With 0, 1, 3, 10 and 30 copies, the class weight stays at $0.331$–$0.332$. Under uniform weights it would grow from $0.25$ to $0.91$. |
-| Clone-proofness, task with a near neighbour | Class weight grows $0.215 \to 0.278$ with 30 clones, below the cap $\mathrm{vol}(B_r(x))/\mathrm{vol}(B_r(S)) = 0.282$; the far group moves $0.570 \to 0.569$. Uniform: $0.20 \to 0.89$. |
-| Monte Carlo vs. exact (1-D) | Largest absolute error $0.0002$ against the exact interval computation ($k = 200{,}000$). |
-| $f_\nu$ (Theorem 2), $\nu = \mathrm{Unif}[0, 2]$ | Triangle weights $(0.333, 0.334, 0.333)$; class weight of an isolated task with 0 vs. 10 clones $0.324$ vs. $0.333$. |
+| Clone-proofness, isolated point | With 0, 1, 3, 10 and 30 copies, the total weight of the class stays at $0.331$–$0.332$; under uniform weights it grows from $0.25$ to $0.91$. |
+| Clone-proofness, point with a near neighbour | The class weight grows $0.215 \to 0.278$ with 30 clones, below the cap $\mathrm{vol}(B_r(x))/\mathrm{vol}(B_r(S)) = 0.282$; the distant points move $0.570 \to 0.569$. Uniform: $0.20 \to 0.89$. |
+| Monte Carlo vs. exact (1-D) | Largest absolute error $0.0002$ with respect to the exact computation on intervals. |
+| $f_\nu$ (Theorem 2), $\nu = \mathrm{Unif}[0, 2]$ | Triangle weights $(0.333, 0.334, 0.333)$; class weight of an isolated point with 0 vs. 10 clones: $0.324$ vs. $0.333$. |
 
 <p align="center">
-  <img src="clone_robust_weights/results/sanity_axioms.png" alt="Synthetic sanity checks" /><br>
-  <em>Left: continuity and $2r$-locality as an extra task slides away from a task at the origin ($r = 1$). Right: total weight of a task plus its clones when the task has one near neighbour.</em>
+  <img src="results/sanity_axioms.png" alt="Synthetic sanity checks" /><br>
+  <em>Figure 1: Left: weights as an extra point slides away from a point at the origin ($r = 1$), illustrating continuity and $2r$-locality. Right: total weight of a point and its clones when the point has one near neighbour.</em>
 </p>
 
-The near-neighbour case is worth pointing out. The clones do gain some weight, because together they win more of the overlap region they share with the neighbouring distinct task. This is consistent with the paper: it rejects the stronger class continuity (Axiom 5) and only asks for locality (Axiom 6). The gain is bounded by the task's own ball, however many clones are added, and points further than $2r$ away are unaffected.
+The case of a point with a near neighbour deserves a comment. There, the clones do gain some weight, because together they win a larger share of the overlap region with the neighbouring distinct point. This is consistent with the paper, which rejects the stronger class continuity (Axiom 5) and only requires locality (Axiom 6). The gain is bounded by the volume of the point's own ball, however many clones are added, and points further than $2r$ away are not affected (Figure 1, right).
 
-### 3.3.2. Real benchmark: HELM MMLU
+### 3.3.2. Real benchmark: MMLU
 
-**Setup.** Instead of GLUE, the study uses MMLU, whose 57 subjects contain obvious families of near-duplicate tasks (e.g. the three high-school history subjects). Per-subject accuracies of 79 models are taken from the public HELM MMLU release v1.13.0, together with the 14,042 test questions.
+**Setup.** The study uses MMLU rather than GLUE, because its 57 subjects contain clear families of near-duplicate tasks (e.g. the three high-school history subjects). Per-subject accuracies of 79 models are taken from the public HELM MMLU release (v1.13.0), together with the 14,042 test questions.
 
-- *Text embedding (main).* Each subject is represented by a one-line description and 40 sampled test questions, encoded with SIF-weighted pretrained word vectors (spaCy `en_core_web_md`), with the common component removed and L2 normalisation. The Euclidean distance between unit vectors, $\sqrt{2 - 2\cos}$, is monotone in the cosine distance, so we stay in the Euclidean setting of Theorems 1–2. A fixed 8-d PCA (80% of the variance) is fit once on the 57 original subjects and treated as part of the encoder, so adding clones never moves existing tasks. A sentence-transformer could not be downloaded in the environment used, but any text encoder can be plugged in via `TaskEncoder(embed_fn=...)`.
-- *Score-based embedding (secondary).* Each subject is embedded from the models' standardised scores on it (so distance is $\sqrt{1 - \rho}$ with $\rho$ the correlation across models), reduced to 3 dimensions.
-- *Weights.* $f_\nu$ with $\nu = \mathrm{Unif}[0, 1]$, estimated with Algorithm 3 using $M = 24$ radii and $k = 3{,}000$ samples per point and radius. $\alpha = 1$ sits between the median nearest-neighbour distance ($0.38$) and the median pairwise distance ($1.31$). For the score-based embedding $\alpha = 0.6$.
-- *Comparison.* Leaderboards are compared with Kendall's $\tau$.
+- *Text embedding (main).* Each subject is represented by a one-line description and 40 sampled test questions. This text is encoded with SIF-weighted pretrained word vectors, the component common to all subjects is removed, and the result is L2-normalised. The Euclidean distance between unit vectors, $\sqrt{2 - 2\cos}$, is monotone in the cosine distance, so the setting of Theorems 1–2 still applies. A fixed 8-dimensional PCA (80% of the variance) is fit once on the 57 original subjects and treated as part of the encoder, so that adding clones never moves existing tasks.
+- *Score-based embedding (secondary).* Each subject is embedded from the models' standardised scores on it, so that the distance between two subjects is $\sqrt{1 - \rho}$ with $\rho$ their correlation across models, and reduced to 3 dimensions.
+- *Weights.* $f_\nu$ with $\nu = \mathrm{Unif}[0, \alpha]$, estimated with Algorithm 3 using $M = 24$ radii and $k = 3{,}000$ samples per point and radius. For the text embedding, $\alpha = 1$ lies between the median nearest-neighbour distance ($0.38$) and the median pairwise distance ($1.31$); for the score-based embedding, $\alpha = 0.6$.
+- *Evaluation.* Leaderboards are compared with Kendall's $\tau$.
 
-**Weights on the original suite.** With the text embedding, the weights range from $0.0116$ to $0.0237$ (uniform: $1/57 = 0.0175$), a max/min ratio of $2.04$. The most weight goes to human aging ($0.0237$), formal logic ($0.0234$), global facts ($0.0228$) and prehistory ($0.0222$). The least goes to high-school European history ($0.0116$), high-school world history ($0.0119$), philosophy ($0.0119$), jurisprudence ($0.0125$), logical fallacies ($0.0128$), high-school US history ($0.0130$), college biology ($0.0138$) and high-school biology ($0.0141$), i.e. MMLU's own near-duplicate families. The nearest neighbours in the embedding are sensible (high-school mathematics → elementary mathematics and statistics; college physics → high-school physics and electrical engineering; US history → world and European history).
+Unless stated otherwise, the results below use the text embedding.
+
+**Weights on the original suite.** The weights range from $0.0116$ to $0.0237$, compared with the uniform weight $1/57 = 0.0175$ (Figure 2). The highest weights go to human aging ($0.0237$), formal logic ($0.0234$), global facts ($0.0228$) and prehistory ($0.0222$). The lowest go to high-school European history ($0.0116$), high-school world history ($0.0119$), philosophy ($0.0119$), jurisprudence ($0.0125$), logical fallacies ($0.0128$), high-school US history ($0.0130$), college biology ($0.0138$) and high-school biology ($0.0141$), which are MMLU's own near-duplicate families. The nearest neighbours in the embedding are also sensible: high-school mathematics is closest to elementary mathematics and statistics, college physics to high-school physics and electrical engineering, and US history to world and European history.
 
 <p align="center">
-  <img src="clone_robust_weights/results/mmlu_weights.png" width="500" alt="MMLU weights" /><br>
-  <em>Clone-robust weights of the 57 MMLU subjects (text embedding, $f_\nu$); the dashed line is the uniform weight $1/57$.</em>
+  <img src="results/mmlu_weights.png" width="500" alt="MMLU weights" /><br>
+  <em>Figure 2: Clone-robust weights of the 57 MMLU subjects. The dashed line is the uniform weight 1/57.</em>
 </p>
 
-The leaderboard barely changes: $\tau = 0.995$ between uniform and clone-robust aggregation, the top 10 is identical, 69 of the 79 models keep their rank and no model moves by more than two places. MMLU subjects are strongly correlated across models, so reweighting only reshuffles models that were already very close. The score-based embedding gives more uneven weights (max/min ratio $7.0$, with human sexuality alone at $0.073$) and changes the ranking more ($\tau = 0.954$; e.g. DeepSeek v3 overtakes Claude 3.5 Sonnet (20241022) for first place). The rest of this section uses the text embedding.
+The leaderboard barely changes: $\tau = 0.995$ between uniform and clone-robust aggregation, the top 10 is identical, 69 of the 79 models keep their rank, and no model moves by more than two places. MMLU subjects are strongly correlated across models, so reweighting only reorders models whose scores were already very close. The score-based embedding gives more uneven weights (max/min ratio $7.0$ against $2.04$, with human sexuality alone at $0.073$) and changes the ranking more ($\tau = 0.954$; for example, DeepSeek v3 overtakes Claude 3.5 Sonnet (20241022) for first place).
 
-**Clone injection.** $k$ clones are added to one subject at a time, and results are averaged over all 57 choices of subject. Two kinds of clones are used:
+**Clone injection.** To test robustness, $k$ clones of one subject are added to the benchmark, and the results are averaged over all 57 choices of the cloned subject. Two kinds of clones are considered:
 
-- *exact:* identical text and identical scores;
-- *paraphrase:* a reworded description and a different sample of the subject's questions, with scores resampled binomially with the subject's test size (as if it were a fresh test split).
+- *exact clones,* with identical text and identical scores;
+- *paraphrased clones,* with a reworded description, a different sample of the subject's questions, and scores resampled binomially with the subject's test size, as if from a fresh test split.
 
-Leaderboard stability is measured by Kendall's $\tau$ between the leaderboard on the augmented suite and the original leaderboard under the same aggregation rule (`results/mmlu_clone_sweep.csv`):
+Table 2 reports Kendall's $\tau$ between the leaderboard on the augmented benchmark and the original leaderboard under the same aggregation rule. Table 3 reports the total weight captured by the cloned subject and its clones, which is initially $0.018$.
+
+<p align="center"><em>Table 2: Leaderboard stability under cloning (mean Kendall's τ over the 57 subjects).</em></p>
 
 | clones $k$ | uniform, exact | clone-robust, exact | uniform, paraphrase | clone-robust, paraphrase |
 |---|---|---|---|---|
@@ -262,7 +229,7 @@ Leaderboard stability is measured by Kendall's $\tau$ between the leaderboard on
 | 20 | 0.937 | 0.998 | 0.935 | 0.979 |
 | 40 | 0.901 | 0.998 | 0.899 | 0.972 |
 
-In the worst case over subjects, at $k = 40$, $\tau$ drops to $0.779$ under uniform weights, compared with $0.995$ (exact) and $0.899$ (paraphrase) under clone-robust weights. The total weight captured by the cloned subject and its clones (initially $0.018$) is:
+<p align="center"><em>Table 3: Total weight of the cloned subject and its clones (mean over the 57 subjects).</em></p>
 
 | clones $k$ | uniform | clone-robust, exact | clone-robust, paraphrase |
 |---|---|---|---|
@@ -271,24 +238,30 @@ In the worst case over subjects, at $k = 40$, $\tau$ drops to $0.779$ under unif
 | 20 | 0.273 | 0.025 | 0.103 |
 | 40 | 0.423 | 0.026 | 0.139 |
 
-**Adversarial cloning.** For each model, an adversary chooses the one subject whose 20 paraphrased clones improve that model's rank the most (`results/mmlu_adversarial.csv`):
+Exact clones are neutralised almost completely. Paraphrased clones are only partly neutralised, but still gain about three times less weight than under the uniform average. In the worst case over subjects at $k = 40$, $\tau$ falls to $0.779$ under uniform weights, compared with $0.995$ (exact) and $0.899$ (paraphrase) under clone-robust weights.
+
+**Adversarial cloning.** In a second test, for each model an adversary chooses the single subject whose 20 paraphrased clones improve that model's rank the most (Table 4, Figure 3).
+
+<p align="center"><em>Table 4: Rank improvement available to an adversary who adds 20 paraphrased clones of one chosen subject.</em></p>
 
 | | uniform | clone-robust |
 |---|---|---|
 | mean rank gained | 6.2 | 2.5 |
 | median rank gained | 6 | 2 |
 | largest gain | 15 places (Amazon Nova Lite, 34 → 19) | 8 places (Claude Instant 1.2) |
-| models that can reach the top 5 (5 already there) | 11 | 7 |
-| models that can reach first place | 4 | 3 |
+| models able to reach the top 5 (5 already there) | 11 | 7 |
+| models able to reach first place | 4 | 3 |
 
-The top four models are within about one point of each other, so under either rule a cloner can swap them.
+The top four models are within about one percentage point of each other, so under either rule an adversary can reorder them.
 
 <p align="center">
-  <img src="clone_robust_weights/results/mmlu_clones.png" alt="MMLU clone experiments" /><br>
-  <em>Left: leaderboard stability as clones are added. Middle: weight captured by the cloned subject. Right: best rank each model can reach when the adversary chooses which subject to clone 20 times.</em>
+  <img src="results/mmlu_clones.png" alt="MMLU clone experiments" /><br>
+  <em>Figure 3: Left: leaderboard stability as clones are added. Middle: weight captured by the cloned subject. Right: best rank each model can reach when the adversary chooses which subject to clone 20 times.</em>
 </p>
 
-**Radius sensitivity.** The same experiment with 20 paraphrased clones, for several $\alpha$ (`results/mmlu_radius_sensitivity.csv`). "Class inflation" is the weight of the cloned subject plus its clones divided by the subject's original weight; under uniform weights it is $15.5\times$.
+**Sensitivity to the radius.** The experiment with 20 paraphrased clones was repeated for several values of $\alpha$ (Table 5). Class inflation is the weight of the cloned subject and its clones divided by the subject's original weight; under uniform weights it is $15.5\times$.
+
+<p align="center"><em>Table 5: Effect of the radius scale α (20 paraphrased clones).</em></p>
 
 | $\alpha$ | weight max/min | $\tau$ vs. uniform (original suite) | mean $\tau$ after 20 clones | class inflation (mean / max) |
 |---|---|---|---|---|
@@ -297,9 +270,11 @@ The top four models are within about one point of each other, so under either ru
 | 1.0 | 2.04 | 0.995 | 0.979 | 6.0× / 9.9× |
 | 2.0 | 2.08 | 0.996 | 0.980 | 5.8× / 9.0× |
 
-Small radii treat paraphrases as distinct tasks and the weights approach uniform. The gains flatten after $\alpha \approx 1$, close to the median pairwise distance, as anticipated in Section 2.2.
+Small radii treat paraphrases as distinct tasks and the weights approach uniform. The gains flatten beyond $\alpha \approx 1$, close to the median pairwise distance, as anticipated in Section 2.2.
 
-**Embedding quality.** Paraphrased clones are only partly neutralised, so `encoder_quality.py` varies the quality of the embedding (the number of sample questions per subject) with everything else fixed. 20 paraphrased clones are added to each of 19 subjects (every third one), $\alpha = 1$. The "tightness" is the median distance from a subject to its paraphrases divided by its distance to the nearest different subject (`results/encoder_quality.csv`):
+**Effect of embedding quality.** Since paraphrased clones are only partly neutralised, the quality of the embedding was varied by changing the number of sample questions per subject, with everything else fixed. 20 paraphrased clones are added to each of 19 subjects (every third subject), with $\alpha = 1$. Tightness is the median distance from a subject to its paraphrases divided by its distance to the nearest different subject (Table 6).
+
+<p align="center"><em>Table 6: Effect of embedding quality (20 paraphrased clones, α = 1).</em></p>
 
 | questions per subject | tightness | class inflation | mean $\tau$ |
 |---|---|---|---|
@@ -309,19 +284,13 @@ Small radii treat paraphrases as distinct tasks and the weights approach uniform
 | 100 | 0.21 | 3.5× | 0.989 |
 | uniform weights | – | 15.5× | – |
 
-The protection degrades smoothly with tightness: as long as paraphrases land closer to their original than distinct tasks do, they share weight.
+Protection improves steadily as tightness decreases: the closer the embedding places paraphrases relative to genuinely different tasks, the more weight they share.
 
-**Note on the accuracy guarantees.** The sample sizes used here are chosen empirically and are far below the bounds of Theorems 3 and 4. For $|S| = 57$, $\varepsilon = 0.01$ and $\delta = 0.05$, Theorem 4 asks for $M \ge 6.7 \times 10^5$ radii and $k \ge 1.4 \times 10^9$ samples per point and radius, against $M = 24$ and $k = 3{,}000$ used here. The bounds are worst-case (union bounds over all $|S|$ weights, giving $k \propto |S|^2$); in practice the 1-D comparison above shows errors of $2 \times 10^{-4}$ with far fewer samples.
+**Accuracy guarantees.** The sample sizes above were chosen empirically and are far below the bounds of Theorems 3 and 4. For $|S| = 57$, $\varepsilon = 0.01$ and $\delta = 0.05$, Theorem 4 requires $M \ge 6.7 \times 10^5$ radii and $k \ge 1.4 \times 10^9$ samples per point and radius, compared with $M = 24$ and $k = 3{,}000$ used here. The bounds are worst-case, since they control all $|S|$ weights simultaneously through a union bound; in practice, the one-dimensional comparison in Section 3.3.1 shows errors of $2 \times 10^{-4}$ with far fewer samples.
 
 # 4. Conclusion
 
-The paper is purely theoretical, so this project had no reported numbers to match. Instead, it implemented the local voting weights $g_r$ and their mixture $f_\nu$ with the paper's Monte Carlo estimators (Algorithms 1 and 3) and checked the claims numerically.
-
-On synthetic data, the implementation behaves as Theorems 1 and 2 predict: all axioms that the paper retains (positivity, symmetry, clone fairness, continuity and $2r$-locality) hold within Monte Carlo error, the estimator matches the exact one-dimensional weights to $2 \times 10^{-4}$, and an isolated task keeps the same total weight whether it has 0 or 30 copies. When a cloned task has a nearby distinct neighbour, the clones gain some weight from the shared region, but only up to the volume of the task's own ball. This is the expected consequence of the paper dropping class continuity (Axiom 5) in favour of locality (Axiom 6).
-
-On MMLU, the clone-robust weights identify the benchmark's own near-duplicate subject families and down-weight them, but the leaderboard itself hardly changes ($\tau = 0.995$, same top 10), because the subjects are strongly correlated across models. The value of the method appears when the benchmark is manipulated: 40 exact clones of one subject leave the clone-robust leaderboard essentially unchanged ($\tau = 0.998$ compared with $0.901$ under the uniform average), and an adversary who picks the best subject to clone gains on average 2.5 places instead of 6.2.
-
-The main practical lesson is that the guarantees are only as good as the task embedding. Exact clones are neutralised almost completely, while paraphrased clones still inflate their subject's weight about $6\times$ (compared with $15.5\times$ under uniform weights), and this factor depends directly on how close the embedding places paraphrases relative to genuinely different tasks. Choosing the metric, which the paper leaves to the practitioner, is therefore the most important design decision in practice, together with the radius scale ($\alpha$ near the median pairwise distance worked best here). A stronger frozen text encoder, or one trained to bring paraphrases together, is the most promising direction for improvement. Finally, the Theorem 3–4 sample bounds are very conservative in practice; the approximation-based Algorithm 2 and the sample-reuse scheme were not implemented and remain open for future work.
+TODO
 
 # 5. References
 
